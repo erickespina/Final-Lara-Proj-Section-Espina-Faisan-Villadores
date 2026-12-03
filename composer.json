@@ -1,0 +1,23 @@
+{
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.45",
+        "laravel/tinker": "^3.2"
+    },
+    "require-dev": {
+        "laravel/breeze": "^2.4",
+        "laravel/boost": "^2.11"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    }
+}
