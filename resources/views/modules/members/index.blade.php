@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <h1 class="text-lg font-semibold text-green-950">Members</h1>
-            <p class="text-sm font-normal text-green-700">Organization directory</p>
+            <h1 class="text-lg font-semibold text-white">Members</h1>
+            <p class="text-sm font-normal text-green-100">Organization directory</p>
         </div>
     </x-slot>
 
