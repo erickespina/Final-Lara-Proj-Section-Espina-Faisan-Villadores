@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <h1 class="text-lg font-semibold text-white">Events &amp; Attendance</h1>
-            <p class="text-sm font-normal text-green-100">Organization activities</p>
+            <h1 class="text-lg font-semibold text-white">Bookings &amp; Attendance</h1>
+            <p class="text-sm font-normal text-green-100">Booking requests, approvals, and attendee records</p>
         </div>
     </x-slot>
 
@@ -12,8 +12,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm3.75 7.75h.01v.01h-.01v-.01Zm3 0h.01v.01h-.01v-.01Zm3 0h.01v.01h-.01v-.01ZM9.75 15.5h.01v.01h-.01v-.01Zm3 0h.01v.01h-.01v-.01Z" />
             </svg>
         </span>
-        <h2 class="mt-5 text-xl font-semibold text-green-950">Events &amp; Attendance Module Coming Soon</h2>
-        <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-green-700">Event planning and attendance tracking will be added in the next project modules.</p>
+        <h2 class="mt-5 text-xl font-semibold text-green-950">Bookings &amp; Attendance Module Coming Soon</h2>
+        <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-green-700">Booking records, resource requirements, admin approval requests, and attendee check-ins will be added in their assigned modules.</p>
         <a href="{{ route('dashboard') }}" class="mt-6 inline-flex rounded-lg bg-green-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-900">Back to dashboard</a>
     </section>
 </x-app-layout>

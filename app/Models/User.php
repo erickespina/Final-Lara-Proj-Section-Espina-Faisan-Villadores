@@ -19,7 +19,7 @@ class User extends Authenticatable
 
     /** @var array<string, string> */
     protected $attributes = [
-        'role' => 'staff',
+        'role' => 'officer',
     ];
 
     /**

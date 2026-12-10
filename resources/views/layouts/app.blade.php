@@ -76,17 +76,17 @@
                         Members
                     </a>
                     <a
-                        href="{{ route('events.index') }}"
+                        href="{{ route('bookings.index') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                            'bg-yellow-300 text-green-950' => request()->routeIs('events.*'),
-                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('events.*'),
+                            'bg-yellow-300 text-green-950' => request()->routeIs('bookings.*'),
+                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('bookings.*'),
                         ])
                     >
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm2.25 8.25h2.25V15H8.25v-2.25Z" />
                         </svg>
-                        Events &amp; Attendance
+                        Bookings &amp; Attendance
                     </a>
                 </nav>
 
