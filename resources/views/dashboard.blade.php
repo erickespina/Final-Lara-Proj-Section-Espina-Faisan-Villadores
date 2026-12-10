@@ -1,72 +1,72 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <h1 class="text-lg font-semibold text-slate-900">Dashboard</h1>
-            <p class="text-sm font-normal text-slate-500">A quick look at your organization.</p>
+            <h1 class="text-lg font-semibold text-green-950">Dashboard</h1>
+            <p class="text-sm font-normal text-green-700">A quick look at your organization.</p>
         </div>
     </x-slot>
 
     <div class="space-y-7">
-        <section class="rounded-2xl bg-gradient-to-r from-slate-950 to-slate-800 px-6 py-7 text-white shadow-sm sm:px-8">
-            <p class="text-sm font-medium text-cyan-300">Welcome back, {{ Auth::user()->name }}</p>
+        <section class="rounded-2xl bg-gradient-to-r from-green-950 to-green-800 px-6 py-7 text-white shadow-sm sm:px-8">
+            <p class="text-sm font-medium text-yellow-300">Welcome back, {{ Auth::user()->name }}</p>
             <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Your organization at a glance</h2>
-            <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-300">Use this workspace to keep an eye on members, events, and participation across your school organization.</p>
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-green-50/90">Use this workspace to keep an eye on members, events, and participation across your school organization.</p>
         </section>
 
         <section aria-label="Organization summary" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <p class="text-sm font-medium text-slate-500">Total Members</p>
-                        <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ number_format($totalMembers) }}</p>
+                        <p class="text-sm font-medium text-green-700">Total Members</p>
+                        <p class="mt-3 text-3xl font-semibold tracking-tight text-green-950">{{ number_format($totalMembers) }}</p>
                     </div>
-                    <span class="grid size-11 place-items-center rounded-xl bg-cyan-50 text-cyan-700">
+                    <span class="grid size-11 place-items-center rounded-xl bg-green-100 text-green-800">
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16 19.25h4.25v-1.5a3.25 3.25 0 0 0-5.45-2.4M16 19.25H8m8 0v-1.5c0-.85-.21-1.65-.58-2.35M8 19.25H3.75v-1.5a3.25 3.25 0 0 1 5.45-2.4M8 19.25v-1.5c0-.85.21-1.65.58-2.35m0 0a4.5 4.5 0 0 1 6.84 0M15.5 7.25a3.25 3.25 0 1 1-6.5 0 3.25 3.25 0 0 1 6.5 0Z" />
                         </svg>
                     </span>
                 </div>
-                <p class="mt-4 text-xs text-slate-500">{{ $totalMembers === 0 ? 'Member totals appear when the Members module is connected.' : 'Registered organization members.' }}</p>
+                <p class="mt-4 text-xs text-green-700">{{ $totalMembers === 0 ? 'Member totals appear when the Members module is connected.' : 'Registered organization members.' }}</p>
             </article>
 
-            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <p class="text-sm font-medium text-slate-500">Total Events</p>
-                        <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ number_format($totalEvents) }}</p>
+                        <p class="text-sm font-medium text-green-700">Total Events</p>
+                        <p class="mt-3 text-3xl font-semibold tracking-tight text-green-950">{{ number_format($totalEvents) }}</p>
                     </div>
-                    <span class="grid size-11 place-items-center rounded-xl bg-amber-50 text-amber-700">
+                    <span class="grid size-11 place-items-center rounded-xl bg-yellow-100 text-yellow-800">
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Z" />
                         </svg>
                     </span>
                 </div>
-                <p class="mt-4 text-xs text-slate-500">{{ $totalEvents === 0 ? 'Event totals appear when the Events module is connected.' : 'Events in the organization calendar.' }}</p>
+                <p class="mt-4 text-xs text-green-700">{{ $totalEvents === 0 ? 'Event totals appear when the Events module is connected.' : 'Events in the organization calendar.' }}</p>
             </article>
 
-            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:col-span-2 xl:col-span-1">
+            <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm sm:col-span-2 xl:col-span-1">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <p class="text-sm font-medium text-slate-500">Attendance Rate</p>
-                        <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">{{ $attendanceRate }}%</p>
+                        <p class="text-sm font-medium text-green-700">Attendance Rate</p>
+                        <p class="mt-3 text-3xl font-semibold tracking-tight text-green-950">{{ $attendanceRate }}%</p>
                     </div>
-                    <span class="grid size-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
+                    <span class="grid size-11 place-items-center rounded-xl bg-green-100 text-green-800">
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 4.5 4.5 10.5-10.5" />
                         </svg>
                     </span>
                 </div>
-                <p class="mt-4 text-xs text-slate-500">{{ $hasAttendanceStatus ? 'Based on records marked present.' : 'Placeholder until the Attendance module is connected.' }}</p>
+                <p class="mt-4 text-xs text-green-700">{{ $hasAttendanceStatus ? 'Based on records marked present.' : 'Placeholder until the Attendance module is connected.' }}</p>
             </article>
         </section>
 
-        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7" aria-labelledby="attendance-chart-title">
+        <section class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm sm:p-7" aria-labelledby="attendance-chart-title">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h2 id="attendance-chart-title" class="text-base font-semibold text-slate-900">Event Attendance Overview</h2>
-                    <p class="mt-1 text-sm text-slate-500">Sample monthly attendance while the event records are being developed.</p>
+                    <h2 id="attendance-chart-title" class="text-base font-semibold text-green-950">Event Attendance Overview</h2>
+                    <p class="mt-1 text-sm text-green-700">Sample monthly attendance while the event records are being developed.</p>
                 </div>
-                <span class="rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-800">Demo data</span>
+                <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-900">Demo data</span>
             </div>
             <div class="mt-6 h-64 sm:h-80">
                 <canvas
