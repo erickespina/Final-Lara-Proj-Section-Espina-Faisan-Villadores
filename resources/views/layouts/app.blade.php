@@ -23,8 +23,8 @@
             ></div>
 
             <aside
-                :class="mobileNavigationOpen ? 'trangreen-x-0' : '-trangreen-x-full'"
-                class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-green-950 px-5 py-6 text-white transition-transform duration-200 lg:static lg:z-auto lg:trangreen-x-0"
+                :class="mobileNavigationOpen ? 'translate-x-0' : '-translate-x-full'"
+                class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col bg-green-950 px-5 py-6 text-white transition-transform duration-200 lg:static lg:z-auto lg:translate-x-0"
                 aria-label="Main navigation"
             >
                 <div class="flex items-center justify-between gap-3 px-2">
