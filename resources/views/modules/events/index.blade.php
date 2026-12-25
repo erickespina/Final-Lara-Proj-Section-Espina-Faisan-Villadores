@@ -1,19 +1,13 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div>
-            <h1 class="text-lg font-semibold text-slate-900">Events &amp; Attendance</h1>
-            <p class="text-sm font-normal text-slate-500">Organization activities</p>
-        </div>
-    </x-slot>
-
-    <section class="rounded-2xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm sm:px-10">
-        <span class="mx-auto grid size-14 place-items-center rounded-2xl bg-amber-50 text-amber-700">
-            <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm3.75 7.75h.01v.01h-.01v-.01Zm3 0h.01v.01h-.01v-.01Zm3 0h.01v.01h-.01v-.01ZM9.75 15.5h.01v.01h-.01v-.01Zm3 0h.01v.01h-.01v-.01Z" />
-            </svg>
-        </span>
-        <h2 class="mt-5 text-xl font-semibold text-slate-900">Events &amp; Attendance Module Coming Soon</h2>
-        <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-500">Event planning and attendance tracking will be added in the next project modules.</p>
-        <a href="{{ route('dashboard') }}" class="mt-6 inline-flex rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">Back to dashboard</a>
-    </section>
+    <x-slot name="header"><div><h1 class="text-lg font-semibold text-green-900">Events &amp; Attendance</h1><p class="text-sm font-normal text-green-700">Create and manage school organization events</p></div></x-slot>
+    <div class="space-y-6">
+        @include('modules.events.partials.flash')
+        <section class="flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-green-950 to-green-800 p-6 text-white sm:flex-row sm:items-center sm:p-8"><div><p class="text-sm font-medium text-yellow-300">Events workspace</p><h2 class="mt-1 text-2xl font-semibold">Plan and manage events</h2><p class="mt-2 text-sm text-green-100">Events created here can be selected in the Attendance module.</p></div><a href="{{ route('events.create') }}" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-semibold text-green-950 hover:bg-yellow-300">+ Create event</a></section>
+        <section class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm sm:p-6">
+            <form method="GET" action="{{ route('events.index') }}" class="mb-5 grid gap-3 sm:grid-cols-[1fr_12rem_auto_auto]"><label class="sr-only" for="search">Search events</label><input id="search" name="search" value="{{ request('search') }}" placeholder="Search event or venue..." class="rounded-lg border-green-100 text-sm focus:border-green-700 focus:ring-green-700" data-live-search><label class="sr-only" for="status">Filter by status</label><select id="status" name="status" class="rounded-lg border-green-100 text-sm focus:border-green-700 focus:ring-green-700"><option value="">All statuses</option>@foreach (\App\Models\Event::STATUSES as $status)<option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>@endforeach</select><button class="rounded-lg bg-green-900 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700">Filter</button><a href="{{ route('events.index') }}" class="rounded-lg border border-green-100 px-4 py-2 text-center text-sm font-semibold text-green-700 hover:bg-stone-50">Reset</a></form>
+            <div class="overflow-x-auto"><table class="min-w-full divide-y divide-green-100 text-left text-sm"><thead class="bg-stone-50 text-xs uppercase tracking-wide text-green-700"><tr><th class="px-4 py-3">Event</th><th class="px-4 py-3">Date &amp; time</th><th class="px-4 py-3">Venue</th><th class="px-4 py-3">Capacity</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Actions</th></tr></thead>
+                <tbody class="divide-y divide-green-50" data-event-list>@forelse ($events as $event)<tr data-event-row data-search="{{ strtolower($event->event_name.' '.$event->venue) }}"><td class="px-4 py-4"><a class="font-semibold text-green-900 hover:text-green-800" href="{{ route('events.show', $event) }}">{{ $event->event_name }}</a><p class="mt-1 text-xs text-green-700">Created by {{ $event->creator->name }}</p></td><td class="whitespace-nowrap px-4 py-4 text-green-700">{{ $event->event_date->format('M j, Y') }}<p class="mt-1 text-xs">{{ \Illuminate\Support\Carbon::parse($event->start_time)->format('g:i A') }}–{{ \Illuminate\Support\Carbon::parse($event->end_time)->format('g:i A') }}</p></td><td class="px-4 py-4 text-green-700">{{ $event->venue }}</td><td class="px-4 py-4 text-green-700">{{ number_format($event->max_participants) }}</td><td class="px-4 py-4"><span class="rounded-full bg-yellow-50 px-2.5 py-1 text-xs font-semibold capitalize text-green-900">{{ $event->status }}</span></td><td class="whitespace-nowrap px-4 py-4"><div class="flex items-center gap-2"><a class="font-medium text-green-800 hover:underline" href="{{ route('events.show', $event) }}">View</a>@if (Auth::user()->role === 'admin' || Auth::id() === $event->user_id)<a class="font-medium text-green-700 hover:underline" href="{{ route('events.edit', $event) }}">Edit</a>@endif @if (Auth::user()->role === 'admin')<form method="POST" action="{{ route('events.destroy', $event) }}" data-confirm-delete>@csrf @method('DELETE')<button class="font-medium text-rose-600 hover:underline">Delete</button></form>@endif</div></td></tr>@empty<tr><td colspan="6" class="px-4 py-12 text-center text-green-700">No events yet. Create an event to get started.</td></tr>@endforelse<tr class="hidden" data-no-live-results><td colspan="6" class="px-4 py-8 text-center text-green-700">No events match your search on this page.</td></tr></tbody>
+            </table></div><div class="mt-5">{{ $events->links() }}</div>
+        </section>
+    </div>
 </x-app-layout>
