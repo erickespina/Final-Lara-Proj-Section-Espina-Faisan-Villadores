@@ -1,7 +1,8 @@
 <?php
 
+use App\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/events', 'modules.events.index')
-    ->middleware('auth')
-    ->name('events.index');
+Route::middleware('auth')->group(function () {
+    Route::resource('events', EventController::class);
+});
