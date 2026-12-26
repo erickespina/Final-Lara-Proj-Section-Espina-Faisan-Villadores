@@ -25,8 +25,8 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'staff@org.test'],
             [
-                'name' => 'Test Officer',
-                'role' => 'officer',
+                'name' => 'Test Staff',
+                'role' => 'staff',
                 'password' => 'password',
                 'email_verified_at' => now(),
             ],
