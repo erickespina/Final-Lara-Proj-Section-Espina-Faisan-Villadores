@@ -11,8 +11,8 @@
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased text-green-900">
-        <div x-data="{ mobileNavigationOpen: false }" class="min-h-screen bg-green-50 lg:flex">
+    <body class="font-sans antialiased text-green-950">
+        <div x-data="{ mobileNavigationOpen: false }" class="min-h-screen bg-stone-50 lg:flex">
             <div
                 x-cloak
                 x-show="mobileNavigationOpen"
@@ -29,15 +29,15 @@
             >
                 <div class="flex items-center justify-between gap-3 px-2">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-3" aria-label="School Org Events dashboard">
-                        <span class="grid size-10 place-items-center rounded-xl bg-yellow-400 text-sm font-bold text-green-950">SO</span>
+                        <span class="grid size-10 place-items-center rounded-xl bg-yellow-300 text-sm font-bold text-green-950">SO</span>
                         <span>
                             <span class="block text-sm font-semibold tracking-wide">School Org</span>
-                            <span class="block text-xs text-green-400">Events management</span>
+                            <span class="block text-xs text-green-100/75">Events management</span>
                         </span>
                     </a>
                     <button
                         type="button"
-                        class="rounded-lg p-2 text-green-300 hover:bg-green-800 lg:hidden"
+                        class="rounded-lg p-2 text-green-100 hover:bg-green-800 lg:hidden"
                         @click="mobileNavigationOpen = false"
                         aria-label="Close navigation"
                     >
@@ -47,14 +47,14 @@
                     </button>
                 </div>
 
-                <p class="mb-3 mt-10 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-green-500">Workspace</p>
+                <p class="mb-3 mt-10 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-green-200/70">Workspace</p>
                 <nav class="space-y-1" aria-label="Workspace">
                     <a
                         href="{{ route('dashboard') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                            'bg-yellow-400 text-green-950' => request()->routeIs('dashboard'),
-                            'text-green-300 hover:bg-green-800 hover:text-white' => ! request()->routeIs('dashboard'),
+                            'bg-yellow-300 text-green-950' => request()->routeIs('dashboard'),
+                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('dashboard'),
                         ])
                     >
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -66,8 +66,8 @@
                         href="{{ route('members.index') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                            'bg-yellow-400 text-green-950' => request()->routeIs('members.*'),
-                            'text-green-300 hover:bg-green-800 hover:text-white' => ! request()->routeIs('members.*'),
+                            'bg-yellow-300 text-green-950' => request()->routeIs('members.*'),
+                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('members.*'),
                         ])
                     >
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -79,32 +79,45 @@
                         href="{{ route('events.index') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                            'bg-yellow-400 text-green-950' => request()->routeIs('events.*'),
-                            'text-green-300 hover:bg-green-800 hover:text-white' => ! request()->routeIs('events.*'),
+                            'bg-yellow-300 text-green-950' => request()->routeIs('events.*'),
+                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('events.*'),
                         ])
                     >
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm2.25 8.25h2.25V15H8.25v-2.25Z" />
                         </svg>
-                        Events &amp; Attendance
+                        Events
+                    </a>
+                    <a
+                        href="{{ route('bookings.index') }}"
+                        @class([
+                            'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+                            'bg-yellow-300 text-green-950' => request()->routeIs('bookings.*'),
+                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('bookings.*'),
+                        ])
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm2.25 8.25h2.25V15H8.25v-2.25Z" />
+                        </svg>
+                        Bookings &amp; Attendance
                     </a>
                 </nav>
 
                 <div class="mt-auto border-t border-green-800 pt-5">
-                    <a href="{{ route('profile.edit') }}" class="block rounded-lg px-3 py-2 text-sm text-green-300 hover:bg-green-800 hover:text-white">Profile settings</a>
+                    <a href="{{ route('profile.edit') }}" class="block rounded-lg px-3 py-2 text-sm text-green-50 hover:bg-green-800 hover:text-white">Profile settings</a>
                     <form method="POST" action="{{ route('logout') }}" class="mt-1">
                         @csrf
-                        <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-sm text-green-300 hover:bg-green-800 hover:text-white">Log out</button>
+                        <button type="submit" class="w-full rounded-lg px-3 py-2 text-left text-sm text-green-50 hover:bg-green-800 hover:text-white">Log out</button>
                     </form>
                 </div>
             </aside>
 
             <div class="flex min-h-screen min-w-0 flex-1 flex-col">
-                <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between gap-4 border-b border-green-200 bg-green-900/95 px-4 backdrop-blur sm:px-6 lg:px-10">
+                <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between gap-4 bg-green-900 px-4 text-white shadow-sm sm:px-6 lg:px-10">
                     <div class="flex min-w-0 items-center gap-3">
                         <button
                             type="button"
-                            class="rounded-lg border border-green-200 p-2 text-green-600 hover:bg-green-50 lg:hidden"
+                            class="rounded-lg border border-green-700 p-2 text-white hover:bg-green-800 lg:hidden"
                             @click="mobileNavigationOpen = true"
                             aria-label="Open navigation"
                         >
@@ -113,7 +126,7 @@
                             </svg>
                         </button>
                         <div class="min-w-0">
-                            <p class="text-xs font-medium uppercase tracking-[0.14em] text-yellow-200">School Org Events</p>
+                            <p class="text-xs font-medium uppercase tracking-[0.14em] text-green-100/80">School Organization Events Management System</p>
                             <div class="truncate text-lg font-semibold text-white">
                                 @isset($header)
                                     {{ $header }}
@@ -127,12 +140,12 @@
                     <div class="flex shrink-0 items-center gap-3 sm:gap-4">
                         <div class="max-w-28 text-right sm:max-w-none">
                             <p class="truncate text-xs font-semibold text-white sm:text-sm">{{ Auth::user()->name }}</p>
-                            <p class="hidden text-xs text-green-100 sm:block">Signed in</p>
+                            <p class="hidden text-xs text-green-100/80 sm:block">Signed in</p>
                         </div>
                         <span @class([
                             'rounded-full px-3 py-1 text-xs font-semibold',
-                            'bg-yellow-100 text-yellow-700' => Auth::user()->role === 'admin',
-                            'bg-green-100 text-green-700' => Auth::user()->role !== 'admin',
+                            'bg-yellow-300 text-green-950' => Auth::user()->role === 'admin',
+                            'bg-green-100 text-green-900' => Auth::user()->role !== 'admin',
                         ])>
                             {{ ucfirst(Auth::user()->role) }}
                         </span>
@@ -145,7 +158,7 @@
                     </div>
                 </main>
 
-                <footer class="border-t border-green-200 px-4 py-4 text-center text-xs text-green-500 sm:px-6 lg:px-10">
+                <footer class="border-t border-green-100 bg-white px-4 py-4 text-center text-xs text-green-800 sm:px-6 lg:px-10">
                     School Org Events · Foundation workspace
                 </footer>
             </div>

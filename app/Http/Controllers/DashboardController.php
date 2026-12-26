@@ -18,29 +18,41 @@ class DashboardController extends Controller
             ? DB::table('events')->count()
             : 0;
 
-        $hasAttendanceStatus = Schema::hasTable('attendances')
-            && Schema::hasColumn('attendances', 'status');
+        $totalBookings = Schema::hasTable('bookings')
+            ? DB::table('bookings')->count()
+            : 0;
+
+        $hasAttendeeStatus = Schema::hasTable('attendees')
+            && Schema::hasColumn('attendees', 'status');
         $attendanceRate = 0;
 
-        if ($hasAttendanceStatus) {
-            $totalAttendanceRecords = DB::table('attendances')->count();
+        if ($hasAttendeeStatus) {
+            $totalAttendanceRecords = DB::table('attendees')->count();
 
             if ($totalAttendanceRecords > 0) {
-                $presentAttendanceRecords = DB::table('attendances')
-                    ->where('status', 'present')
+                $presentAttendanceRecords = DB::table('attendees')
+                    ->whereIn('status', ['present', 'Present'])
                     ->count();
 
                 $attendanceRate = (int) round(($presentAttendanceRecords / $totalAttendanceRecords) * 100);
             }
         }
 
+        $hasRequestStatus = Schema::hasTable('requests') && Schema::hasColumn('requests', 'status');
+        $pendingRequests = $hasRequestStatus
+            ? DB::table('requests')->whereIn('status', ['pending', 'Pending'])->count()
+            : 0;
+
         return view('dashboard', [
             'totalMembers' => $totalMembers,
+            'totalBookings' => $totalBookings,
             'totalEvents' => $totalEvents,
             'attendanceRate' => $attendanceRate,
+            'pendingRequests' => $pendingRequests,
+            'hasRequestStatus' => $hasRequestStatus,
             'chartLabels' => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
             'chartAttendance' => [18, 24, 20, 32, 28, 40],
-            'hasAttendanceStatus' => $hasAttendanceStatus,
+            'hasAttendeeStatus' => $hasAttendeeStatus,
         ]);
     }
 }
