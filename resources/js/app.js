@@ -24,7 +24,7 @@ const renderEventAttendanceChart = () => {
             datasets: [{
                 label: 'Attendance',
                 data: values,
-                backgroundColor: '#22d3ee',
+                backgroundColor: '#2f6b45',
                 borderRadius: 8,
                 maxBarThickness: 42,
             }],
@@ -44,7 +44,7 @@ const renderEventAttendanceChart = () => {
                     beginAtZero: true,
                     ticks: { precision: 0 },
                     border: { display: false },
-                    grid: { color: '#e2e8f0' },
+                    grid: { color: '#dce8de' },
                 },
             },
         },
