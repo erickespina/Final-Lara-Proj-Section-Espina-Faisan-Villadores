@@ -32,6 +32,21 @@
             <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">
                 <div class="flex items-start justify-between gap-4">
                     <div>
+                        <p class="text-sm font-medium text-green-700">Total Events</p>
+                        <p class="mt-3 text-3xl font-semibold tracking-tight text-green-950">{{ number_format($totalEvents) }}</p>
+                    </div>
+                    <span class="grid size-11 place-items-center rounded-xl bg-yellow-100 text-yellow-800">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Z" />
+                        </svg>
+                    </span>
+                </div>
+                <p class="mt-4 text-xs text-green-700">{{ $totalEvents === 0 ? 'No events have been created yet.' : 'Events created by organization users.' }}</p>
+            </article>
+
+            <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
                         <p class="text-sm font-medium text-green-700">Total Bookings</p>
                         <p class="mt-3 text-3xl font-semibold tracking-tight text-green-950">{{ number_format($totalBookings) }}</p>
                     </div>

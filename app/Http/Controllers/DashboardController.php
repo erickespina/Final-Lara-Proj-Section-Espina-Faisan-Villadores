@@ -15,6 +15,10 @@ class DashboardController extends Controller
             ? DB::table('members')->count()
             : 0;
 
+        $totalEvents = Schema::hasTable('events')
+            ? DB::table('events')->count()
+            : 0;
+
         $totalBookings = Schema::hasTable('bookings')
             ? DB::table('bookings')->count()
             : 0;
@@ -73,6 +77,7 @@ class DashboardController extends Controller
         return view('dashboard', [
             'totalMembers' => $totalMembers,
             'totalBookings' => $totalBookings,
+            'totalEvents' => $totalEvents,
             'attendanceRate' => $attendanceRate,
             'pendingRequests' => $pendingRequests,
             'hasRequestStatus' => $hasRequestStatus,
