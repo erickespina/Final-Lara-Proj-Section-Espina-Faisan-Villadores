@@ -2,17 +2,17 @@
 
 ## Member 1 status and remaining work
 
-- Current branch: `dev-member1-Espina`; 10 commits are present, meeting the minimum commit count.
-- Member 2's Events module is merged into this local Member 1 worktree on `dev-member1-Espina`; Member 3 remains separate. The merge is resolved and staged but intentionally not committed, so it is ready for review.
+- Current branch: `dev-member1-Espina`. The local integration commit is `671b3cf` (`Fix error in integration`); the branch is 18 commits ahead of `origin/dev-member1-Espina` and has not been pushed yet.
+- Member 2's Events module is merged into the local Member 1 branch. Member 3 remains separate. The merge is committed locally and the worktree is clean.
 - The Events module is kept under `resources/views/modules/events`; Member 1's Bookings placeholder remains under `resources/views/modules/bookings`.
 - The dashboard retains Member 1's real bookings, request, and attendance data and adds the Events count. It supports both `attendees.status`/`attendances.attendance_status` and `attendances.status` schemas.
 - Event deletion uses the `delete-records` gate, and the Member 2 local route/controller authorization edits were included. Profile deletion remains excluded from the admin-only record deletion gate.
 
 ## Latest local integration and verification
 
-- Member 1 and Member 2 are now combined locally in an uncommitted merge. Member 3 was not included.
+- Member 1 and Member 2 are combined in the local Member 1 branch. Member 3 was not included.
 - Resolved the seeder, JavaScript entry, dashboard, layout, Events/Bookings view location, and Events route conflicts. Kept both seeders, Member 1's live dashboard data, both navigation links, the Bookings placeholder, and Member 2's Events views/routes.
-- Verify with `php artisan route:list --except-vendor`, `php artisan view:cache`, `php artisan view:clear`, `npm run build`, PHP lint, and `git diff --check` before committing.
+- Verified with `php artisan route:list --except-vendor`, `php artisan view:cache`, `php artisan view:clear`, `npm run build`, PHP lint, and `git diff --check`. The automated test suite was not run.
 
 ## Commands for review and PR
 
@@ -21,11 +21,10 @@ Run these from the Member 1 project directory:
 ```bash
 git status
 git diff --check
-git commit -m "Integrate member 2 event module"
 git push origin dev-member1-Espina
 ```
 
-The merge resolution is already staged. `git commit` will finish the merge; `git push` will update the Member 1 branch and its PR. Member 2's source branch and Member 3's branch remain unchanged.
+The integration is committed locally. Pushing `dev-member1-Espina` publishes it and updates the Member 1 pull request. Member 2's source branch and Member 3's branch remain unchanged.
 
 ## Laravel Boost
 
