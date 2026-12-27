@@ -94,9 +94,11 @@
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 id="attendance-chart-title" class="text-base font-semibold text-green-950">Booking Attendance Overview</h2>
-                    <p class="mt-1 text-sm text-green-700">Sample monthly attendance while the event records are being developed.</p>
+                    <p class="mt-1 text-sm text-green-700">
+                        {{ $hasAttendanceDate ? 'Monthly attendees marked present over the last six months.' : 'Attendance data will appear after the attendance table is connected.' }}
+                    </p>
                 </div>
-                <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-900">Demo data</span>
+                <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-900">Last 6 months</span>
             </div>
             <div class="mt-6 h-64 sm:h-80">
                 <canvas
@@ -104,7 +106,7 @@
                     data-labels="{{ json_encode($chartLabels) }}"
                     data-values="{{ json_encode($chartAttendance) }}"
                     role="img"
-                    aria-label="Bar chart of sample event attendance by month"
+                    aria-label="Bar chart of attendees marked present by month"
                 ></canvas>
             </div>
         </section>
