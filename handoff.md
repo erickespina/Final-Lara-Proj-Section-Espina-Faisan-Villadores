@@ -4,15 +4,15 @@
 
 - Current branch: `dev-member1-Espina`; 10 commits are present, meeting the minimum commit count.
 - Member 2 and Member 3 remain separate and their files were not merged into this local Member 1 copy. The attempted merge was aborted; the worktree is back on `dev-member1-Espina`.
-- Member 1's `routes/bookings.php` now exposes the eight `events.*` endpoint names and matching HTTP methods used by Member 2. In this standalone branch, each endpoint redirects to the existing Bookings placeholder because Member 1 does not contain Member 2's `EventController` or event views.
-- Before combining Member 2's actual Events routes with this fallback, remove the `events.*` fallback routes from `routes/bookings.php` to avoid duplicate event paths and route names. The route/view rename conflict still needs to be resolved when the module branches are integrated.
+- Member 1 keeps only the `/bookings` placeholder route. The shared navigation checks whether `events.index` exists: it links to Member 2's Events module when available, and falls back to Member 1's Bookings placeholder when it is not. Member 1 does not declare duplicate `events.*` endpoints.
+- The Events/Bookings view rename conflict and shared-file conflicts shown in the Member 2 pull request still need resolution there. No Member 2 files were merged into Member 1 by this change.
 - Finish dashboard data integration after the modules are integrated. Summary cards can show zero when their tables are absent; the chart reads attendance data when the expected attendance table and columns exist.
 
 ## Latest local change and verification
 
-- Changed only `routes/bookings.php` for route compatibility; Member 2's worktree was left untouched.
-- Verified with `php artisan route:list --name=events --except-vendor` and `git diff --check`.
-- Event CRUD is not implemented in Member 1 by these fallback routes; requests redirect to `/bookings` until Member 2's module is integrated.
+- Removed Member 1's temporary event fallback routes from `routes/bookings.php` and made the shared sidebar select Events or Bookings based on whether the named Events route exists. This keeps Member 1 runnable by itself and avoids duplicate route names when Member 2's real routes are present. Member 2's worktree was left untouched.
+- Event CRUD remains in Member 2's separate branch; Member 1 retains its Bookings placeholder until those routes are available.
+- Verified the Blade templates with `php artisan view:cache`, then cleared the compiled view cache. Also verify routes with `php artisan route:list --except-vendor` and whitespace with `git diff --check`.
 
 ## Commands for review and PR
 
@@ -20,12 +20,13 @@ Run these from the Member 1 project directory:
 
 ```bash
 git status
-php artisan route:list --name=events --except-vendor
+php artisan route:list --except-vendor
+php artisan view:cache && php artisan view:clear
 git diff --check
-git add routes/bookings.php handoff.md
-git commit -m "Align member 1 event route endpoints"
+git add routes/bookings.php resources/views/layouts/app.blade.php handoff.md
+git commit -m "Add event route availability handshake"
 git push -u origin dev-member1-Espina
-gh pr create --base staging --head dev-member1-Espina --title "Align Member 1 event route endpoints" --body "Adds Member 2 event route names and HTTP methods as local fallbacks to the Member 1 Bookings placeholder. Event CRUD still requires Member 2's module; remove the fallback routes when integrating that module."
+gh pr create --base staging --head dev-member1-Espina --title "Add event route availability handshake" --body "Keeps Member 1's Bookings placeholder separate, removes temporary events.* fallback routes, and makes the shared navigation use Member 2's Events route when it is available."
 ```
 
 The push and PR commands require GitHub authentication. If `gh` is unavailable, push the branch and open a PR from `dev-member1-Espina` to `staging` in GitHub.
