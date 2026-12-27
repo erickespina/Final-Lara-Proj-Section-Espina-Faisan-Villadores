@@ -56,3 +56,5 @@ if (document.readyState === 'loading') {
 } else {
     renderEventAttendanceChart();
 }
+
+import './events.js';

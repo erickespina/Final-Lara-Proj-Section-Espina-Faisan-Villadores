@@ -3,16 +3,16 @@
 ## Member 1 status and remaining work
 
 - Current branch: `dev-member1-Espina`; 10 commits are present, meeting the minimum commit count.
-- Member 2 and Member 3 remain separate and their files were not merged into this local Member 1 copy. The attempted merge was aborted; the worktree is back on `dev-member1-Espina`.
-- Member 1 keeps only the `/bookings` placeholder route. The shared navigation checks whether `events.index` exists: it links to Member 2's Events module when available, and falls back to Member 1's Bookings placeholder when it is not. Member 1 does not declare duplicate `events.*` endpoints.
-- The Events/Bookings view rename conflict and shared-file conflicts shown in the Member 2 pull request still need resolution there. No Member 2 files were merged into Member 1 by this change.
-- Finish dashboard data integration after the modules are integrated. Summary cards can show zero when their tables are absent; the chart reads attendance data when the expected attendance table and columns exist.
+- Member 2's Events module is merged into this local Member 1 worktree on `dev-member1-Espina`; Member 3 remains separate. The merge is resolved and staged but intentionally not committed, so it is ready for review.
+- The Events module is kept under `resources/views/modules/events`; Member 1's Bookings placeholder remains under `resources/views/modules/bookings`.
+- The dashboard retains Member 1's real bookings, request, and attendance data and adds the Events count. It supports both `attendees.status`/`attendances.attendance_status` and `attendances.status` schemas.
+- Event deletion uses the `delete-records` gate, and the Member 2 local route/controller authorization edits were included. Profile deletion remains excluded from the admin-only record deletion gate.
 
-## Latest local change and verification
+## Latest local integration and verification
 
-- Removed Member 1's temporary event fallback routes from `routes/bookings.php` and made the shared sidebar select Events or Bookings based on whether the named Events route exists. This keeps Member 1 runnable by itself and avoids duplicate route names when Member 2's real routes are present. Member 2's worktree was left untouched.
-- Event CRUD remains in Member 2's separate branch; Member 1 retains its Bookings placeholder until those routes are available.
-- Verified the Blade templates with `php artisan view:cache`, then cleared the compiled view cache. Also verify routes with `php artisan route:list --except-vendor` and whitespace with `git diff --check`.
+- Member 1 and Member 2 are now combined locally in an uncommitted merge. Member 3 was not included.
+- Resolved the seeder, JavaScript entry, dashboard, layout, Events/Bookings view location, and Events route conflicts. Kept both seeders, Member 1's live dashboard data, both navigation links, the Bookings placeholder, and Member 2's Events views/routes.
+- Verify with `php artisan route:list --except-vendor`, `php artisan view:cache`, `php artisan view:clear`, `npm run build`, PHP lint, and `git diff --check` before committing.
 
 ## Commands for review and PR
 
@@ -20,16 +20,12 @@ Run these from the Member 1 project directory:
 
 ```bash
 git status
-php artisan route:list --except-vendor
-php artisan view:cache && php artisan view:clear
 git diff --check
-git add routes/bookings.php resources/views/layouts/app.blade.php handoff.md
-git commit -m "Add event route availability handshake"
-git push -u origin dev-member1-Espina
-gh pr create --base staging --head dev-member1-Espina --title "Add event route availability handshake" --body "Keeps Member 1's Bookings placeholder separate, removes temporary events.* fallback routes, and makes the shared navigation use Member 2's Events route when it is available."
+git commit -m "Integrate member 2 event module"
+git push origin dev-member1-Espina
 ```
 
-The push and PR commands require GitHub authentication. If `gh` is unavailable, push the branch and open a PR from `dev-member1-Espina` to `staging` in GitHub.
+The merge resolution is already staged. `git commit` will finish the merge; `git push` will update the Member 1 branch and its PR. Member 2's source branch and Member 3's branch remain unchanged.
 
 ## Laravel Boost
 

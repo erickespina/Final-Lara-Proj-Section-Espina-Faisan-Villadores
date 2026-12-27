@@ -13,7 +13,7 @@
             <p class="mt-2 max-w-2xl text-sm leading-6 text-green-50/90">Review bookings, approval requests, members, and attendance across your school organization.</p>
         </section>
 
-        <section aria-label="Organization summary" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section aria-label="Organization summary" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">
                 <div class="flex items-start justify-between gap-4">
                     <div>
@@ -27,6 +27,21 @@
                     </span>
                 </div>
                 <p class="mt-4 text-xs text-green-700">{{ $totalMembers === 0 ? 'Member totals appear when the Members module is connected.' : 'Registered organization members.' }}</p>
+            </article>
+
+            <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-medium text-green-700">Total Events</p>
+                        <p class="mt-3 text-3xl font-semibold tracking-tight text-green-950">{{ number_format($totalEvents) }}</p>
+                    </div>
+                    <span class="grid size-11 place-items-center rounded-xl bg-yellow-100 text-yellow-800">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Z" />
+                        </svg>
+                    </span>
+                </div>
+                <p class="mt-4 text-xs text-green-700">{{ $totalEvents === 0 ? 'Event totals appear when the Events module is connected.' : 'Events in the organization calendar.' }}</p>
             </article>
 
             <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">

@@ -50,7 +50,6 @@
                 <p class="mb-3 mt-10 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-green-200/70">Workspace</p>
                 @php
                     $eventsModuleAvailable = \Illuminate\Support\Facades\Route::has('events.index');
-                    $workspaceModuleRoute = $eventsModuleAvailable ? 'events.index' : 'bookings.index';
                 @endphp
                 <nav class="space-y-1" aria-label="Workspace">
                     <a
@@ -79,18 +78,33 @@
                         </svg>
                         Members
                     </a>
+                    @if ($eventsModuleAvailable)
+                        <a
+                            href="{{ route('events.index') }}"
+                            @class([
+                                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+                                'bg-yellow-300 text-green-950' => request()->routeIs('events.*'),
+                                'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('events.*'),
+                            ])
+                        >
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm2.25 8.25h2.25V15H8.25v-2.25Z" />
+                            </svg>
+                            Events
+                        </a>
+                    @endif
                     <a
-                        href="{{ route($workspaceModuleRoute) }}"
+                        href="{{ route('bookings.index') }}"
                         @class([
                             'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                            'bg-yellow-300 text-green-950' => request()->routeIs('bookings.*', 'events.*'),
-                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('bookings.*', 'events.*'),
+                            'bg-yellow-300 text-green-950' => request()->routeIs('bookings.*'),
+                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('bookings.*'),
                         ])
                     >
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm2.25 8.25h2.25V15H8.25v-2.25Z" />
                         </svg>
-                        {{ $eventsModuleAvailable ? 'Events & Attendance' : 'Bookings & Attendance' }}
+                        Bookings &amp; Attendance
                     </a>
                 </nav>
 

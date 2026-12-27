@@ -33,5 +33,6 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->call(DemoSchoolDataSeeder::class);
+        $this->call(EventSeeder::class);
     }
 }
