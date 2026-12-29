@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/events', 'modules.events.index')
-    ->middleware('auth')
-    ->name('events.index');
+Route::middleware('auth')->group(function () {
+    Route::get('events/{event}/duplicate', [EventController::class, 'duplicate'])->name('events.duplicate');
+    Route::resource('events', EventController::class);
+});
