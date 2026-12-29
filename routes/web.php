@@ -22,4 +22,5 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/members.php';
 require __DIR__.'/events.php';
+require __DIR__.'/attendance.php';
 require __DIR__.'/auth.php';
