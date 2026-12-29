@@ -15,23 +15,20 @@ class DashboardController extends Controller
             ? DB::table('members')->count()
             : 0;
 
-        $totalBookings = Schema::hasTable('bookings')
-            ? DB::table('bookings')->count()
-            : 0;
-
         $totalEvents = Schema::hasTable('events')
             ? DB::table('events')->count()
+            : 0;
+
+        $totalBookings = Schema::hasTable('bookings')
+            ? DB::table('bookings')->count()
             : 0;
 
         $attendanceTable = Schema::hasTable('attendees')
             ? 'attendees'
             : (Schema::hasTable('attendances') ? 'attendances' : null);
-        $attendanceStatusColumn = $attendanceTable !== null
-            ? (Schema::hasColumn($attendanceTable, 'attendance_status')
-                ? 'attendance_status'
-                : (Schema::hasColumn($attendanceTable, 'status') ? 'status' : null))
-            : null;
-        $hasAttendeeStatus = $attendanceStatusColumn !== null;
+        $attendanceStatusColumn = $attendanceTable === 'attendances' ? 'attendance_status' : 'status';
+        $hasAttendeeStatus = $attendanceTable !== null
+            && Schema::hasColumn($attendanceTable, $attendanceStatusColumn);
         $hasAttendanceDate = $hasAttendeeStatus
             && Schema::hasColumn($attendanceTable, 'attendance_date');
         $attendanceRate = 0;
@@ -79,8 +76,8 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             'totalMembers' => $totalMembers,
-            'totalEvents' => $totalEvents,
             'totalBookings' => $totalBookings,
+            'totalEvents' => $totalEvents,
             'attendanceRate' => $attendanceRate,
             'pendingRequests' => $pendingRequests,
             'hasRequestStatus' => $hasRequestStatus,

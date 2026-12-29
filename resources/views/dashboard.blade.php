@@ -13,7 +13,7 @@
             <p class="mt-2 max-w-2xl text-sm leading-6 text-green-50/90">Review bookings, approval requests, members, and attendance across your school organization.</p>
         </section>
 
-        <section aria-label="Organization summary" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <section aria-label="Organization summary" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">
                 <div class="flex items-start justify-between gap-4">
                     <div>
@@ -41,7 +41,7 @@
                         </svg>
                     </span>
                 </div>
-                <p class="mt-4 text-xs text-green-700">{{ $totalEvents === 0 ? 'Event totals appear when the Events module is connected.' : 'Events in the organization calendar.' }}</p>
+                <p class="mt-4 text-xs text-green-700">{{ $totalEvents === 0 ? 'No events have been created yet.' : 'Events created by organization users.' }}</p>
             </article>
 
             <article class="rounded-2xl border border-green-100 bg-white p-5 shadow-sm">

@@ -5,8 +5,9 @@ A Laravel web application for managing school organization events. This reposito
 ## Member 1 Foundation
 
 - Laravel Breeze login and registration
-- Admin and Staff roles
-- Admin-only authorization for record deletion
+- Admin and Officer roles
+- Officers manage event, booking, member, and attendance records
+- Admins approve or reject booking and required-resource requests
 - Dashboard summary cards and a Chart.js attendance chart
 - Shared application layout and navigation
 
@@ -48,7 +49,7 @@ Open the local URL printed by `php artisan serve`. Keep `npm run dev` running wh
 | Role | Email | Password |
 |---|---|---|
 | Admin | `admin@org.test` | `password` |
-| Staff | `staff@org.test` | `password` |
+| Officer | `staff@org.test` | `password` |
 
 These accounts are created by `php artisan migrate --seed` for local demonstration.
 

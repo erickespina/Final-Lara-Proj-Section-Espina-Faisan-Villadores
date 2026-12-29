@@ -58,13 +58,17 @@ class EventController extends Controller
         return view('modules.events.index', compact('events', 'summary'));
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
+        abort_unless($request->user()->isOfficer(), 403);
+
         return view('modules.events.create', ['event' => new Event, 'isDuplicate' => false]);
     }
 
-    public function duplicate(Event $event): View
+    public function duplicate(Request $request, Event $event): View
     {
+        abort_unless($request->user()->isOfficer(), 403);
+
         // Start a new draft without copying ownership, date, or the original status.
         $draft = $event->replicate(['user_id', 'event_date', 'status']);
         $draft->status = 'upcoming';
@@ -101,6 +105,8 @@ class EventController extends Controller
 
     public function destroy(Request $request, Event $event): RedirectResponse
     {
+        abort_unless($request->user()->isOfficer(), 403);
+
         if (Schema::hasTable('attendances')) {
             if (! class_exists(\App\Models\Attendance::class) || $event->attendances()->exists()) {
                 return back()->with('error', 'This event cannot be deleted while attendance records may reference it.');
@@ -122,6 +128,6 @@ class EventController extends Controller
 
     private function authorizeEdit(Request $request, Event $event): void
     {
-        abort_unless($request->user()->role === 'admin' || $request->user()->id === $event->user_id, 403);
+        abort_unless($request->user()->isOfficer(), 403);
     }
 }

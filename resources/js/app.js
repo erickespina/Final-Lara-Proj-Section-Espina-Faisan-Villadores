@@ -1,5 +1,6 @@
 
 
+import './events.js';
 import Alpine from 'alpinejs';
 import Chart from 'chart.js/auto';
 
@@ -56,5 +57,3 @@ if (document.readyState === 'loading') {
 } else {
     renderEventAttendanceChart();
 }
-
-import './events.js';

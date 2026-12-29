@@ -12,13 +12,7 @@ class EventRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        $event = $this->route('event');
-
-        return $this->user() !== null && (
-            ! $event instanceof Event
-            || $this->user()->role === 'admin'
-            || $this->user()->id === $event->user_id
-        );
+        return $this->user()?->isOfficer() ?? false;
     }
 
     protected function prepareForValidation(): void

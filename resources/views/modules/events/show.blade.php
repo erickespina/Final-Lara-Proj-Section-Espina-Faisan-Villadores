@@ -16,8 +16,8 @@
                     <p class="mt-1 text-sm text-green-700">Created by {{ $event->creator->name }}</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
+                    @if (Auth::user()->isOfficer())
                     <a href="{{ route('events.duplicate', $event) }}" class="rounded-lg border border-green-200 px-4 py-2 text-sm font-semibold text-green-800 hover:bg-green-50">Duplicate</a>
-                    @if (Auth::user()->role === 'admin' || Auth::id() === $event->user_id)
                         <a href="{{ route('events.edit', $event) }}" class="rounded-lg bg-green-900 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800">Edit event</a>
                     @endif
                 </div>
@@ -52,7 +52,7 @@
                     <dd class="mt-1 text-green-900">{{ $event->updated_at->format('M j, Y · g:i A') }}</dd>
                 </div>
             </dl>
-            @if (Auth::user()->role === 'admin')
+            @if (Auth::user()->isOfficer())
                 <details class="mt-7 border-t border-green-100 pt-5">
                     <summary class="cursor-pointer text-sm font-semibold text-rose-700">Delete event</summary>
                     <p class="mt-3 text-sm text-green-800">Deletion is permanent. Events with attendance records cannot be deleted.</p>

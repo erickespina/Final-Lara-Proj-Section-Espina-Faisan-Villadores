@@ -70,13 +70,13 @@ class EventModuleTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $event = Event::create($this->eventData() + ['user_id' => $admin->id]);
-        Schema::create('attendances', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('event_id');
-            $table->unsignedBigInteger('member_id');
-        });
-        DB::table('attendances')->insert(['event_id' => $event->id, 'member_id' => 1]);
-
+               $member = \App\Models\Member::create(['student_id' => 'T-1', 'first_name' => 'Test', 'last_name' => 'Member']);
+        \App\Models\Attendance::create([
+            'event_id' => $event->id,
+            'member_id' => $member->id,
+            'attendance_status' => 'Present',
+            'attendance_date' => $event->event_date,
+        ]);
         $this->actingAs($admin)->delete(route('events.destroy', $event))->assertSessionHas('error');
         $this->assertDatabaseHas('events', ['id' => $event->id]);
     }
