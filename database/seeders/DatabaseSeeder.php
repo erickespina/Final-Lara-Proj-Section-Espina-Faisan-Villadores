@@ -32,6 +32,6 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
-        $this->call([DemoSchoolDataSeeder::class, EventSeeder::class]);
+        $this->call([DemoSchoolDataSeeder::class, EventSeeder::class, AttendanceSeeder::class]);
     }
 }
