@@ -61,6 +61,8 @@ class AttendanceController extends Controller
 
     public function create(Request $request): View
     {
+        abort_unless($request->user()->isOfficer(), 403);
+
         $attendance = new Attendance([
             'event_id' => $request->integer('event_id') ?: null,
             'role' => 'student',
@@ -96,6 +98,8 @@ class AttendanceController extends Controller
 
     public function edit(Attendance $attendance): View
     {
+        abort_unless(request()->user()->isOfficer(), 403);
+
         return view('modules.attendance.edit', $this->formData($attendance));
     }
 

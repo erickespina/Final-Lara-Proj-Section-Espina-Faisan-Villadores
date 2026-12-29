@@ -30,7 +30,7 @@
                 @endforeach
             </dl>
 
-            <a href="{{ route('attendance.edit', $attendance) }}" class="mt-6 inline-flex rounded-lg bg-green-900 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800">Edit record</a>
+            @if (auth()->user()->isOfficer())<a href="{{ route('attendance.edit', $attendance) }}" class="mt-6 inline-flex rounded-lg bg-green-900 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800">Edit record</a>@endif
         </section>
     </div>
 </x-app-layout>

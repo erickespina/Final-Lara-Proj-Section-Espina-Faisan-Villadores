@@ -25,13 +25,18 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'staff@org.test'],
             [
-                'name' => 'Test Staff',
-                'role' => 'staff',
+                'name' => 'Test Officer',
+                'role' => 'officer',
                 'password' => 'password',
                 'email_verified_at' => now(),
             ],
         );
 
-        $this->call([DemoSchoolDataSeeder::class, EventSeeder::class, AttendanceSeeder::class]);
+        $this->call([
+            DemoOfficerAccountSeeder::class,
+            DemoSchoolDataSeeder::class,
+            EventSeeder::class,
+            AttendanceSeeder::class,
+        ]);
     }
 }

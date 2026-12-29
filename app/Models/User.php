@@ -20,12 +20,27 @@ class User extends Authenticatable
 
     /** @var array<string, string> */
     protected $attributes = [
-        'role' => 'staff',
+        'role' => 'officer',
     ];
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isOfficer(): bool
+    {
+        return in_array($this->role, ['officer', 'staff'], true);
+    }
 
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
     }
 
     /**

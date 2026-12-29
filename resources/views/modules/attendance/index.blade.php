@@ -6,7 +6,7 @@
 
         <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-2xl font-semibold text-green-950">Attendance records</h2>
-            <a href="{{ route('attendance.create', array_filter(['event_id' => request('event_id')])) }}" class="rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-semibold text-green-950 hover:bg-yellow-300">+ Record attendance</a>
+            @if (auth()->user()->isOfficer())<a href="{{ route('attendance.create', array_filter(['event_id' => request('event_id')])) }}" class="rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-semibold text-green-950 hover:bg-yellow-300">+ Record attendance</a>@endif
         </div>
 
         <section class="grid gap-3 sm:grid-cols-3">
@@ -65,14 +65,14 @@
                                 <td class="px-3 py-3">
                                     <div class="flex gap-3 font-semibold">
                                         <a href="{{ route('attendance.show', $attendance) }}" class="text-green-800 hover:underline">View</a>
+                                        @if (auth()->user()->isOfficer())
                                         <a href="{{ route('attendance.edit', $attendance) }}" class="text-green-800 hover:underline">Edit</a>
-                                        @can('delete-records')
                                             <form method="POST" action="{{ route('attendance.destroy', $attendance) }}" onsubmit="return confirm('Delete this attendance record?')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button class="font-semibold text-rose-700 hover:underline">Delete</button>
                                             </form>
-                                        @endcan
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

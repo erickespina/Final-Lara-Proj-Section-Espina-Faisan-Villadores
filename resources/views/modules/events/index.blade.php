@@ -17,9 +17,9 @@
                     <h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Plan your next activity</h2>
                     <p class="mt-2 max-w-xl text-sm leading-6 text-green-100">Manage schedules, venues, and event details in one place.</p>
                 </div>
-                <a href="{{ route('events.create') }}" class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-semibold text-green-950 hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300">
+                @if (auth()->user()->isOfficer())<a href="{{ route('events.create') }}" class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-semibold text-green-950 hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300">
                     <span aria-hidden="true" class="text-lg leading-none">+</span> Create event
-                </a>
+                </a>@endif
             </div>
         </section>
 

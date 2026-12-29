@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpFoundation\Response;
 
-class EnsureAdminCanDeleteRecords
+class EnsureOfficerCanDeleteRecords
 {
     /**
      * Handle an incoming request.
@@ -20,7 +20,6 @@ class EnsureAdminCanDeleteRecords
             $user = $request->user();
 
             abort_unless($user !== null, 401);
-
             Gate::forUser($user)->authorize('delete-records');
         }
 

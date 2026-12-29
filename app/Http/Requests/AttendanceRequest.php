@@ -12,7 +12,7 @@ class AttendanceRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return $this->user()?->isOfficer() ?? false;
     }
 
     protected function prepareForValidation(): void

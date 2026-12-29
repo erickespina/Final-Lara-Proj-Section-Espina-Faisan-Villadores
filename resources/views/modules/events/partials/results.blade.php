@@ -36,7 +36,7 @@
         <div class="px-5 py-12 text-center">
             <h3 class="font-semibold text-green-950">No events found</h3>
             <p class="mt-1 text-sm text-green-700">Try clearing your filters or create a new event.</p>
-            <a href="{{ route('events.create') }}" class="mt-4 inline-flex rounded-lg bg-green-900 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800">Create event</a>
+            @if (auth()->user()->isOfficer())<a href="{{ route('events.create') }}" class="mt-4 inline-flex rounded-lg bg-green-900 px-4 py-2 text-sm font-semibold text-white hover:bg-green-800">Create event</a>@endif
         </div>
     @endforelse
 </div>
