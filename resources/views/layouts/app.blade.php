@@ -90,7 +90,20 @@
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75v3m9-3v3M4.5 9h15m-13.5-4.5h12A1.5 1.5 0 0 1 19.5 6v13.5H4.5V6A1.5 1.5 0 0 1 6 4.5Zm2.25 8.25h2.25V15H8.25v-2.25Z" />
                         </svg>
-                        {{ $eventsModuleAvailable ? 'Events & Attendance' : 'Bookings & Attendance' }}
+                                              {{ $eventsModuleAvailable ? 'Events' : 'Bookings' }}
+                    </a>
+                    <a
+                        href="{{ route('attendance.index') }}"
+                        @class([
+                            'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+                            'bg-yellow-300 text-green-950' => request()->routeIs('attendance.*'),
+                            'text-green-50 hover:bg-green-800 hover:text-white' => ! request()->routeIs('attendance.*'),
+                        ])
+                    >
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m9 12.75 2.25 2.25L15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                        </svg>
+                        Attendance
                     </a>
                 </nav>
 
